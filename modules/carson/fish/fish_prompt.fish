@@ -14,7 +14,7 @@ function fish_prompt
         set -l git (fish_git_prompt '%s')
 
         if test -n "$git"
-          set -l git_part (set_color green)'('$git')'(set_color --reset)
+          set -l git_part (set_color ffb699)'('$git')'(set_color --reset)
           set -a parts $git_part
         end
 
@@ -24,7 +24,7 @@ function fish_prompt
         end
     end
 
-    set -a parts (set_color yellow)"> "(set_color --reset)
+    set -a parts (set_color green)'$ '(set_color --reset)
 
     string join ' ' $parts
 end
