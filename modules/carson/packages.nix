@@ -24,6 +24,9 @@
         pkgs.wireshark
         pkgs.gimp
         pkgs.anki
+        pkgs.kdePackages.okular
+        pkgs.kdePackages.filelight
+        pkgs.kdePackages.arianna
       ];
     };
   };
