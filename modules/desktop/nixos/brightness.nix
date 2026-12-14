@@ -30,19 +30,19 @@
     };
 
     config = lib.mkIf cfg.enable {
-      environment.systemPackages = lib.singleton pkgs.brightnessctl;
+      environment.systemPackages = [pkgs.brightnessctl];
 
       services.actkbd = {
         enable = true;
         bindings = [
           {
-            keys = lib.singleton cfg.downKey;
-            events = lib.singleton "key";
+            keys = [cfg.downKey];
+            events = ["key"];
             command = "/run/current-system/sw/bin/systemctl start brightness-down.service";
           }
           {
-            keys = lib.singleton cfg.upKey;
-            events = lib.singleton "key";
+            keys = [cfg.upKey];
+            events = ["key"];
             command = "/run/current-system/sw/bin/systemctl start brightness-up.service";
           }
         ];

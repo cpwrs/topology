@@ -1,15 +1,11 @@
-{...}: let
-  ghostty = {
-    lib,
-    pkgs,
-    ...
-  }: let
+let
+  ghostty = {pkgs, ...}: let
     package =
       if pkgs.stdenv.hostPlatform.isDarwin
       then pkgs.ghostty-bin
       else pkgs.ghostty;
   in {
-    users.users.carson.packages = lib.singleton package;
+    users.users.carson.packages = [package];
     hjem.users.carson.xdg.config.files = {
       "ghostty/config" = {
         source = ./config.ghostty;

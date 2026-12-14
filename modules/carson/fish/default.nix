@@ -1,4 +1,4 @@
-{...}: let
+let
   fish = {
     config,
     lib,
@@ -6,7 +6,7 @@
     ...
   }: {
     programs.fish.enable = true;
-    environment.shells = lib.singleton pkgs.fish;
+    environment.shells = [pkgs.fish];
     users.users.carson.shell = pkgs.fish;
 
     hjem.users.carson.xdg.config.files = {

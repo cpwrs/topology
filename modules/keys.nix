@@ -1,4 +1,4 @@
-{...}: {
+{
   flake.keys = {
     hosts = {
       toaster = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKNOYU84kNXJE7+2TlIHn6UxtHcoCqCSDYDiMMWP5SGH root@toaster";

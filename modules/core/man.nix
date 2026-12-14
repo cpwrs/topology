@@ -14,12 +14,8 @@
     };
   };
 
-  flake.modules.darwin.core = {
-    lib,
-    pkgs,
-    ...
-  }: {
-    environment.systemPackages = lib.singleton pkgs.man-pages-posix;
+  flake.modules.darwin.core = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.man-pages-posix];
 
     documentation = {
       man.enable = true;

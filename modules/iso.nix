@@ -4,10 +4,10 @@
     lib,
     ...
   }: {
-    imports = lib.singleton "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix";
+    imports = ["${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"];
     isoImage.makeEfiBootable = true;
     isoImage.makeUsbBootable = true;
-    isoImage.storeContents = lib.singleton config.system.build.toplevel;
+    isoImage.storeContents = [config.system.build.toplevel];
 
     hardware = {
       enableAllHardware = true;

@@ -1,10 +1,6 @@
 let
-  fzf = {
-    lib,
-    pkgs,
-    ...
-  }: {
-    users.users.carson.packages = lib.singleton pkgs.fzf;
+  fzf = {pkgs, ...}: {
+    users.users.carson.packages = [pkgs.fzf];
     hjem.users.carson.environment.sessionVariables."FZF_DEFAULT_OPTS" = "--color 16";
   };
 in {
@@ -14,7 +10,7 @@ in {
     pkgs,
     ...
   }: {
-    imports = lib.singleton fzf;
+    imports = [fzf];
     hjem.users.carson.xdg.config.files."fish/functions/fman.fish" = {
       clobber = true;
       text = ''

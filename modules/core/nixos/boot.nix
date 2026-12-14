@@ -1,13 +1,11 @@
 {
   flake.modules.nixos.core = {
-    boot = {
-      loader = {
-        systemd-boot = {
-          enable = true;
-          configurationLimit = 5;
-        };
-        efi.canTouchEfiVariables = true;
+    boot.loader = {
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 5;
       };
+      efi.canTouchEfiVariables = true;
     };
   };
 }

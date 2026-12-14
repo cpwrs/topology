@@ -1,9 +1,5 @@
 {
-  flake.modules.nixos.core = {
-    lib,
-    pkgs,
-    ...
-  }: {
+  flake.modules.nixos.core = {pkgs, ...}: {
     fonts = {
       packages = [
         pkgs.dejavu_fonts
@@ -16,20 +12,18 @@
         pkgs.noto-fonts-color-emoji
       ];
 
-      fontconfig = {
-        defaultFonts = {
-          serif = lib.singleton "DejaVu Serif";
-          sansSerif = lib.singleton "DejaVu Sans";
-          monospace = lib.singleton "JetBrainsMono Nerd Font";
-          emoji = lib.singleton "Noto Color Emoji";
-        };
+      fontconfig.defaultFonts = {
+        serif = ["DejaVu Serif"];
+        sansSerif = ["DejaVu Sans"];
+        monospace = ["JetBrainsMono Nerd Font"];
+        emoji = ["Noto Color Emoji"];
       };
     };
 
     console = {
       earlySetup = true;
       font = "Lat2-Terminus16";
-      packages = lib.singleton pkgs.terminus_font;
+      packages = [pkgs.terminus_font];
     };
   };
 }

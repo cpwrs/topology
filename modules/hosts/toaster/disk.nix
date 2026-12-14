@@ -1,5 +1,5 @@
-{...}: {
-  flake.modules.nixos.toaster = {lib, ...}: {
+{
+  flake.modules.nixos.toaster = {
     disko.devices.disk."nvme0n1" = disk: {
       device = "/dev/${disk.config.name}";
       type = "disk";
@@ -21,13 +21,11 @@
             content = {
               type = "luks";
               name = "cryptroot";
-              settings = {
-                allowDiscards = true;
-              };
+              settings.allowDiscards = true;
 
               content = {
                 type = "btrfs";
-                extraArgs = lib.singleton "-f";
+                extraArgs = ["-f"];
                 subvolumes = {
                   "@" = {
                     mountpoint = "/";

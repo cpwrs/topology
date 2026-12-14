@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.core = {...}: {
+  flake.modules.nixos.core = {
     services.openssh = {
       enable = true;
       settings = {

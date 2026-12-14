@@ -1,4 +1,4 @@
-{...}: let
+let
   nix = {pkgs, ...}: {
     nixpkgs.config.allowUnfree = true;
 

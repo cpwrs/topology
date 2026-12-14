@@ -12,11 +12,7 @@
     ];
   };
 
-  flake.modules.nixos.installer = {
-    pkgs,
-    lib,
-    ...
-  }: {
+  flake.modules.nixos.installer = {pkgs, ...}: {
     users.users.root.openssh.authorizedKeys.keys = builtins.attrValues self.keys.yubikeys;
 
     services.openssh = {
@@ -35,6 +31,6 @@
       pkgs.git
     ];
 
-    networking.firewall.allowedTCPPorts = lib.singleton 22;
+    networking.firewall.allowedTCPPorts = [22];
   };
 }
