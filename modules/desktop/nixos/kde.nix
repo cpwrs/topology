@@ -49,6 +49,7 @@
       pkgs.kdePackages.breeze.qt5
       pkgs.kdePackages.breeze-icons
       pkgs.kdePackages.dolphin
+      pkgs.kdePackages.keepsecret
     ];
 
     xdg.portal = {
