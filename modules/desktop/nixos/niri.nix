@@ -11,6 +11,8 @@
 
     xdg.portal.configPackages = [pkgs.niri];
 
+    services.oo7.enable = true;
+
     services.displayManager = {
       sessionPackages = [pkgs.niri];
       defaultSession = "niri";
