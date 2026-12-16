@@ -23,10 +23,10 @@
         pkgs.thunderbird
         pkgs.wireshark
         pkgs.gimp
-        pkgs.anki
         pkgs.kdePackages.okular
         pkgs.kdePackages.filelight
         pkgs.kdePackages.arianna
+        (pkgs.anki.withAddons [pkgs.ankiAddons.anki-connect])
       ];
     };
   };
