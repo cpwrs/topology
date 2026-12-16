@@ -12,6 +12,7 @@
     xdg.portal.configPackages = [pkgs.niri];
 
     services.oo7.enable = true;
+    services.dbus.packages = [pkgs.gcr_3];
 
     services.displayManager = {
       sessionPackages = [pkgs.niri];
