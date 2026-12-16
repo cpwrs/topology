@@ -9,9 +9,7 @@
     # All carsons are allowed_signers
     allowedSigners = pkgs.writeText "allowed_signers" (
       builtins.concatStringsSep "\n" (
-        map (key: "${email} ${key}") (
-          builtins.attrValues self.keys.carsons
-        )
+        map (key: "${email} ${key}") (builtins.attrValues self.keys.carsons.ssh)
       )
       + "\n"
     );

@@ -10,7 +10,7 @@ Mostly following the [dendritic](https://github.com/mightyiam/dendritic) pattern
 - SSH in from any other topology host
 - Partition, format, and mount the disk of the new machine:  
 `sudo disko --mode destroy,format,mount --flake .#hostname`
-- Generate host and user SSH keys, place and permit them in the mounted filesystem, and add them to `./modules/keys.nix` to become age recipients. This is required before install because root has no password and user hashed password files are age encrypted.
+- Generate the host SSH key in the mounted filesystem, add its public key to `modules/keys.nix`, and list it as a recipient for `secrets/password-hash.age` in `agenix-rules.nix`. The host needs its private key before install because the login hash is encrypted and root has no password.
 - Rekey all age secrets from an existing topology host: `agenix -r`
 - Copy the nixos-facter report to the new host directory:  
 `sudo nixos-facter > ./modules/hosts/hostname/facter.json`
