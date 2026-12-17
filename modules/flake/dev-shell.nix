@@ -11,7 +11,7 @@
         [
           pkgs.nixd
           pkgs.alejandra
-          pkgs.age
+          pkgs.rage
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.nixos-facter];
