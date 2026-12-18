@@ -29,7 +29,7 @@
       pkgs.nixos-install
       pkgs.disko
       pkgs.git
-      pkgs.rage 
+      pkgs.rage
     ];
 
     networking.firewall.allowedTCPPorts = [22];
