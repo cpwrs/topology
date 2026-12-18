@@ -13,7 +13,7 @@
   };
 
   flake.modules.nixos.installer = {pkgs, ...}: {
-    users.users.root.openssh.authorizedKeys.keys = builtins.attrValues self.keys.yubikeys;
+    users.users.root.openssh.authorizedKeys.keys = builtins.attrValues self.keys.yubikeys.ssh;
 
     services.openssh = {
       enable = true;
@@ -29,6 +29,7 @@
       pkgs.nixos-install
       pkgs.disko
       pkgs.git
+      pkgs.rage 
     ];
 
     networking.firewall.allowedTCPPorts = [22];
