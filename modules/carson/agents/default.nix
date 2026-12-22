@@ -11,6 +11,7 @@
 
     age.secrets.kagi-api-key = {
       file = "${self}/secrets/kagi-api-key.age";
+      owner = "carson";
       mode = "0400";
     };
 
