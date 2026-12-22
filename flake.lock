@@ -64,11 +64,11 @@
         "opencode-nvim": "opencode-nvim"
       },
       "locked": {
-        "lastModified": 1797919272,
-        "narHash": "sha256-mW3I67C+NsytRm2EtK7WEMcVffSH/Qg3g6rmsUBzGjA=",
+        "lastModified": 1797922489,
+        "narHash": "sha256-R/t82czVBTlb0aHXvStwm/vfTyRHQyntJoRYJDnKcZ0=",
         "owner": "cpwrs",
         "repo": "envy",
-        "rev": "989052ca9e00e1054b5f4e5a9b222e782189d9b6",
+        "rev": "94c18b72b3c75e73927cb719d35e219e0abce372",
         "type": "github"
       },
       "original": {
