@@ -1,10 +1,10 @@
 let
-  inherit ((import ./modules/keys.nix).flake.keys) air toaster;
+  inherit ((import ./modules/keys.nix).flake.keys.age) carson host;
   publicKeys = [
-    air.carson.age
-    air.host.age
-    toaster.carson.age
-    toaster.host.age
+    carson.air
+    host.air
+    carson.toaster
+    host.toaster
   ];
 in {
   "secrets/password-hash.age".publicKeys = publicKeys;
