@@ -16,7 +16,7 @@ Mostly following the [dendritic](https://github.com/mightyiam/dendritic) pattern
   sudo rage-keygen --pq -o /mnt/etc/age/host.key
   sudo chmod 0600 /mnt/etc/age/host.key
   ```
-  Leave `host.key` on the target. Add only its public key under `<hostname>.host.age` in `modules/keys.nix` and list it for `secrets/password-hash.age` in `agenix-rules.nix`.
+  Leave `host.key` on the target. Add only its public key under `age.host.<hostname>` in `modules/keys.nix` and list it for `secrets/password-hash.age` in `agenix-rules.nix`.
 - From an existing machine, run `agenix -r -i /path/to/personal-age-key` so the new host can decrypt the password hash during install.
 - Copy the nixos-facter report to the new host directory:  
 `sudo nixos-facter > ./modules/hosts/hostname/facter.json`
