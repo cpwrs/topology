@@ -23,10 +23,12 @@
       xdg.config.files = {
         "opencode/AGENTS.md" = {
           clobber = true;
-          text = builtins.readFile ./AGENTS.md + ''
+          text =
+            builtins.readFile ./AGENTS.md
+            + ''
 
-            - Use the Kagi MCP for web search.
-          '';
+              - Use the Kagi MCP for web search.
+            '';
         };
         "opencode/opencode.jsonc" = {
           clobber = true;
