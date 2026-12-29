@@ -1,8 +1,4 @@
-{
-  inputs,
-  self,
-  ...
-}: {
+{inputs, ...}: {
   perSystem = {
     lib,
     pkgs,
@@ -16,7 +12,7 @@
           pkgs.nixd
           pkgs.alejandra
           pkgs.rage
-          (pkgs.callPackage "${self}/packages/yubikey-agent.nix" {})
+          pkgs.yubikey-agent
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.nixos-facter];
