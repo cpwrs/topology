@@ -6,7 +6,7 @@
   }: let
     inherit (lib.generators) toGitINI toYAML;
     email = "me@carsonp.net";
-    signingKeys = builtins.catAttrs "ssh" (builtins.catAttrs "carson" (builtins.attrValues self.keys));
+    signingKeys = builtins.attrValues self.keys.ssh.carson;
     allowedSigners = pkgs.writeText "allowed_signers" (
       builtins.concatStringsSep "\n" (
         map (key: "${email} ${key}") signingKeys

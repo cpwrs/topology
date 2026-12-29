@@ -11,7 +11,7 @@
       home = "/Users/carson";
       isHidden = false;
       uid = 501;
-      openssh.authorizedKeys.keys = builtins.attrValues self.keys.yubikeys.ssh;
+      openssh.authorizedKeys.keys = builtins.attrValues self.keys.ssh.yubikey;
     };
   };
 
@@ -24,7 +24,7 @@
       isNormalUser = true;
       extraGroups = ["wheel"];
       hashedPasswordFile = config.age.secrets.password.path;
-      openssh.authorizedKeys.keys = builtins.attrValues self.keys.yubikeys.ssh;
+      openssh.authorizedKeys.keys = builtins.attrValues self.keys.ssh.yubikey;
     };
   };
 }

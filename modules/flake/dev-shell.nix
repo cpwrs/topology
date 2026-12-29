@@ -12,6 +12,7 @@
           pkgs.nixd
           pkgs.alejandra
           pkgs.rage
+          pkgs.yubikey-agent
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         ]
         ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.nixos-facter];

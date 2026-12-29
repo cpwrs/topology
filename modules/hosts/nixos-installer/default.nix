@@ -13,7 +13,7 @@
   };
 
   flake.modules.nixos.installer = {pkgs, ...}: {
-    users.users.root.openssh.authorizedKeys.keys = builtins.attrValues self.keys.yubikeys.ssh;
+    users.users.root.openssh.authorizedKeys.keys = builtins.attrValues self.keys.ssh.yubikey;
 
     services.openssh = {
       enable = true;
