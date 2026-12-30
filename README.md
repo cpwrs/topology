@@ -3,6 +3,9 @@
 A nix flake that outputs my OS configurations.
 Mostly following the [dendritic](https://github.com/mightyiam/dendritic) pattern using [flake-parts](https://flake.parts) as my top level configuration and entry point.
 
+Evaluate: `nix flake check`\
+Format: `nix fmt .` (uses alejandra)
+
 
 ## Bootstrapping a new NixOS
 - Flash the following ISO image to a USB drive and boot from it:  
