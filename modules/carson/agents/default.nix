@@ -23,15 +23,18 @@
       xdg.config.files = {
         "opencode/AGENTS.md" = {
           clobber = true;
-          text = builtins.readFile ./AGENTS.md + ''
+          text =
+            builtins.readFile ./AGENTS.md
+            + ''
 
-            - Use the Kagi MCP for web search.
-          '';
+              - Use the Kagi MCP for web search.
+            '';
         };
         "opencode/opencode.jsonc" = {
           clobber = true;
           text = builtins.toJSON {
             "$schema" = "https://opencode.ai/config.json";
+            plugins = ["@leohenon/opencode-vim-plugin@0.2.1"];
             websearch = false;
             mcp.servers.kagi = {
               type = "remote";
